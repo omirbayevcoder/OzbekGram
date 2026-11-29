@@ -18,6 +18,8 @@ jobs:
           sed -i "s/APP_HASH = \"[0-9a-f]*\";/APP_HASH = \"${{ secrets.TG_API_HASH }}\";/" $F
       - name: Ghost rejim
         run: python3 tools/apply_ghost.py
+      - name: OzbekGram sozlamalari
+        run: python3 tools/apply_settings.py
       - name: Litsenziyalar
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
       - name: APK yig'ish
