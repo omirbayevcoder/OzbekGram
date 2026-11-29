@@ -16,7 +16,7 @@ jobs:
           F=TMessagesProj/src/main/java/org/telegram/messenger/BuildVars.java
           sed -i "s/APP_ID = [0-9]*;/APP_ID = ${{ secrets.TG_API_ID }};/" $F
           sed -i "s/APP_HASH = \"[0-9a-f]*\";/APP_HASH = \"${{ secrets.TG_API_HASH }}\";/" $F
-            - name: Ghost rejim
+      - name: Ghost rejim
         run: python3 tools/apply_ghost.py
       - name: Litsenziyalar
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
