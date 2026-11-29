@@ -24,7 +24,7 @@ public class GhostMode {
         }
         try {
             SharedPreferences preferences = ApplicationLoader.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-            value = preferences.getBoolean(KEY_ENABLED, true);
+            value = preferences.getBoolean(KEY_ENABLED, false);
             cachedEnabled = value;
             return value;
         } catch (Throwable e) {
